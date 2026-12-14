@@ -7,13 +7,7 @@ import { createRng, pickWeighted } from './prng';
 const CANVAS_SIZE = 512;
 
 type ResolvedGender = 'male' | 'female';
-type GuofengCategory =
-  | 'bg'
-  | 'face'
-  | 'outfit'
-  | 'hair_front'
-  | 'hair_back'
-  | 'accessory';
+type GuofengCategory = 'bg' | 'character' | 'accessory';
 
 interface WeightedAsset {
   id: string;
@@ -21,12 +15,8 @@ interface WeightedAsset {
   empty?: boolean;
 }
 
-interface GenderedAsset extends WeightedAsset {
+interface CharacterAsset extends WeightedAsset {
   gender: ResolvedGender;
-}
-
-interface HairAsset extends GenderedAsset {
-  hasBack?: boolean;
 }
 
 const BACKGROUNDS: WeightedAsset[] = [
@@ -35,61 +25,55 @@ const BACKGROUNDS: WeightedAsset[] = [
   { id: 'bamboo_jade', weight: 10 },
   { id: 'golden_moon', weight: 10 },
   { id: 'lotus_pond', weight: 10 },
+  { id: 'pine_ink', weight: 10 },
+  { id: 'autumn_osmanthus', weight: 10 },
+  { id: 'celadon_glaze', weight: 10 },
 ];
 
-const FACES: GenderedAsset[] = [
-  { id: 'f_serene_smile', gender: 'female', weight: 10 },
-  { id: 'f_bright_apricot', gender: 'female', weight: 10 },
-  { id: 'f_lotus_phoenix', gender: 'female', weight: 10 },
-  { id: 'f_plum_elegant', gender: 'female', weight: 10 },
-  { id: 'm_warm_scholar', gender: 'male', weight: 10 },
-  { id: 'm_cheerful_poet', gender: 'male', weight: 10 },
-  { id: 'm_gentle_jade', gender: 'male', weight: 10 },
-  { id: 'm_heroic_brow', gender: 'male', weight: 10 },
-];
-
-const OUTFITS: GenderedAsset[] = [
-  { id: 'f_celadon_beizi', gender: 'female', weight: 10 },
-  { id: 'f_apricot_ruqun', gender: 'female', weight: 10 },
-  { id: 'f_lotus_hanfu', gender: 'female', weight: 10 },
-  { id: 'f_wisteria_robe', gender: 'female', weight: 10 },
-  { id: 'f_vermilion_jacket', gender: 'female', weight: 10 },
-  { id: 'm_bamboo_robe', gender: 'male', weight: 10 },
-  { id: 'm_xuanqing_attire', gender: 'male', weight: 10 },
-  { id: 'm_azure_roundcollar', gender: 'male', weight: 10 },
-  { id: 'm_amber_scholar', gender: 'male', weight: 10 },
-  { id: 'm_jade_duijin', gender: 'male', weight: 10 },
-];
-
-const HAIRS: HairAsset[] = [
-  { id: 'f_half_up_long', gender: 'female', weight: 10 },
-  { id: 'f_twin_loops', gender: 'female', weight: 10 },
-  { id: 'f_lotus_buns', gender: 'female', weight: 10 },
-  { id: 'f_low_bun', gender: 'female', weight: 10, hasBack: true },
-  { id: 'f_cloud_bun', gender: 'female', weight: 10 },
-  { id: 'm_jade_crown', gender: 'male', weight: 10 },
-  { id: 'm_high_ponytail', gender: 'male', weight: 10, hasBack: true },
-  { id: 'm_scholar_cap', gender: 'male', weight: 10, hasBack: true },
-  { id: 'm_half_up_flowing', gender: 'male', weight: 10, hasBack: true },
-  { id: 'm_ribbon_topknot', gender: 'male', weight: 10, hasBack: true },
+const CHARACTERS: CharacterAsset[] = [
+  // Male (12)
+  { id: 'xuanqing_swordsman', gender: 'male', weight: 10 },
+  { id: 'bamboo_noble', gender: 'male', weight: 10 },
+  { id: 'azure_scholar', gender: 'male', weight: 10 },
+  { id: 'amber_poet', gender: 'male', weight: 10 },
+  { id: 'crimson_swordsman', gender: 'male', weight: 10 },
+  { id: 'purple_jade_noble', gender: 'male', weight: 10 },
+  { id: 'green_robe_scholar', gender: 'male', weight: 10 },
+  { id: 'moonwhite_immortal', gender: 'male', weight: 10 },
+  { id: 'martial_youth', gender: 'male', weight: 10 },
+  { id: 'warm_brown_noble', gender: 'male', weight: 10 },
+  { id: 'pine_ink_scholar', gender: 'male', weight: 10 },
+  { id: 'vermilion_official', gender: 'male', weight: 10 },
+  // Female (12)
+  { id: 'lotus_maiden', gender: 'female', weight: 10 },
+  { id: 'wisteria_lady', gender: 'female', weight: 10 },
+  { id: 'apricot_girl', gender: 'female', weight: 10 },
+  { id: 'celadon_lady', gender: 'female', weight: 10 },
+  { id: 'ming_crimson_lady', gender: 'female', weight: 10 },
+  { id: 'ming_teal_lady', gender: 'female', weight: 10 },
+  { id: 'tang_peony_maiden', gender: 'female', weight: 10 },
+  { id: 'crimson_heroine', gender: 'female', weight: 10 },
+  { id: 'emerald_heroine', gender: 'female', weight: 10 },
+  { id: 'moonwhite_daoist_lady', gender: 'female', weight: 10 },
+  { id: 'plum_hairpin_lady', gender: 'female', weight: 10 },
+  { id: 'song_celadon_lady', gender: 'female', weight: 10 },
 ];
 
 const ACCESSORIES: WeightedAsset[] = [
-  { id: 'plum_branch', weight: 18 },
-  { id: 'palace_lantern', weight: 18 },
-  { id: 'bamboo_branch', weight: 18 },
-  { id: 'ginkgo_branch', weight: 18 },
-  { id: 'swallow_seal', weight: 16 },
-  { id: 'none', weight: 12, empty: true },
+  { id: 'plum_branch', weight: 13 },
+  { id: 'palace_lantern', weight: 13 },
+  { id: 'bamboo_branch', weight: 13 },
+  { id: 'ginkgo_branch', weight: 13 },
+  { id: 'swallow_seal', weight: 12 },
+  { id: 'pine_branch', weight: 13 },
+  { id: 'osmanthus_branch', weight: 13 },
+  { id: 'none', weight: 10, empty: true },
 ];
 
 export interface GuofengSelection {
   gender: ResolvedGender;
   bg: string;
-  face: string;
-  outfit: string;
-  hairFront: string;
-  hairBack: string | null;
+  character: string;
   accessory: string | null;
 }
 
@@ -143,41 +127,30 @@ function readAssetDataUri(category: GuofengCategory, name: string): string {
 }
 
 export function selectGuofengLayers(id: string, gender: ApiGender): GuofengSelection {
-  const rng = createRng(`guofeng:v4:${gender}:${id}`);
+  const rng = createRng(`guofeng:v5:${gender}:${id}`);
 
   const resolvedGender: ResolvedGender =
     gender === 'all' ? (rng() < 0.5 ? 'female' : 'male') : gender;
 
   const bg = pickWeighted(BACKGROUNDS, rng).id;
-  const face = pickWeighted(
-    FACES.filter((item) => item.gender === resolvedGender),
+  const character = pickWeighted(
+    CHARACTERS.filter((item) => item.gender === resolvedGender),
     rng
   ).id;
-  const outfit = pickWeighted(
-    OUTFITS.filter((item) => item.gender === resolvedGender),
-    rng
-  ).id;
-  const pickedHair = pickWeighted(
-    HAIRS.filter((item) => item.gender === resolvedGender),
-    rng
-  );
   const pickedAccessory = pickWeighted(ACCESSORIES, rng);
   const accessory = pickedAccessory.empty ? null : pickedAccessory.id;
 
   return {
     gender: resolvedGender,
     bg,
-    face,
-    outfit,
-    hairFront: pickedHair.id,
-    hairBack: pickedHair.hasBack ? pickedHair.id : null,
+    character,
     accessory,
   };
 }
 
 /**
  * Deterministically generate a standalone SVG embedding aligned transparent WebP layers.
- * Layer order: bg -> hair_back (optional) -> face (head+neck) -> outfit (collar over neck) -> hair_front -> accessory (optional).
+ * Layer order: bg -> character -> accessory (optional).
  */
 export function generateGuofengSvg(options: GenerateAvatarOptions): string {
   const { id, gender, width, height } = options;
@@ -185,19 +158,8 @@ export function generateGuofengSvg(options: GenerateAvatarOptions): string {
 
   const layers: string[] = [
     `<image id="guofeng-bg" x="0" y="0" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}" href="${readAssetDataUri('bg', selection.bg)}" preserveAspectRatio="xMidYMid slice"/>`,
+    `<image id="guofeng-character" x="0" y="0" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}" href="${readAssetDataUri('character', selection.character)}" preserveAspectRatio="xMidYMid meet"/>`,
   ];
-
-  if (selection.hairBack) {
-    layers.push(
-      `<image id="guofeng-hair-back" x="0" y="0" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}" href="${readAssetDataUri('hair_back', selection.hairBack)}" preserveAspectRatio="xMidYMid meet"/>`
-    );
-  }
-
-  layers.push(
-    `<image id="guofeng-face" x="0" y="0" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}" href="${readAssetDataUri('face', selection.face)}" preserveAspectRatio="xMidYMid meet"/>`,
-    `<image id="guofeng-outfit" x="0" y="0" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}" href="${readAssetDataUri('outfit', selection.outfit)}" preserveAspectRatio="xMidYMid meet"/>`,
-    `<image id="guofeng-hair-front" x="0" y="0" width="${CANVAS_SIZE}" height="${CANVAS_SIZE}" href="${readAssetDataUri('hair_front', selection.hairFront)}" preserveAspectRatio="xMidYMid meet"/>`
-  );
 
   if (selection.accessory) {
     layers.push(
@@ -216,20 +178,9 @@ async function renderGuofengRawComposite(options: GenerateAvatarOptions): Promis
 }> {
   const selection = selectGuofengLayers(options.id, options.gender);
   const bgBuf = readAssetBuffer('bg', selection.bg);
-  const overlays: OverlayOptions[] = [];
-
-  if (selection.hairBack) {
-    overlays.push({
-      input: readAssetBuffer('hair_back', selection.hairBack),
-      blend: 'over',
-    });
-  }
-
-  overlays.push(
-    { input: readAssetBuffer('face', selection.face), blend: 'over' },
-    { input: readAssetBuffer('outfit', selection.outfit), blend: 'over' },
-    { input: readAssetBuffer('hair_front', selection.hairFront), blend: 'over' }
-  );
+  const overlays: OverlayOptions[] = [
+    { input: readAssetBuffer('character', selection.character), blend: 'over' },
+  ];
 
   if (selection.accessory) {
     overlays.push({
