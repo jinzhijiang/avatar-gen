@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 import { layerList } from '../../src/views/AvatarCreator/config/refs';
 import { GenderType, LAYER_ID } from '../../src/views/AvatarCreator/interface/avatar.interface';
 import { LayerItemConfig } from '../../src/views/AvatarCreator/interface/layer.interface';
@@ -157,4 +158,19 @@ export function renderAvatarPng(svg: string): Buffer {
   const resvg = new Resvg(svg);
   const rendered = resvg.render();
   return rendered.asPng();
+}
+
+export async function renderAvatarJpg(svg: string, quality = 85): Promise<Buffer> {
+  const resvg = new Resvg(svg);
+  const rendered = resvg.render();
+  return sharp(rendered.pixels, {
+    raw: {
+      width: rendered.width,
+      height: rendered.height,
+      channels: 4,
+    },
+  })
+    .flatten({ background: '#ffffff' })
+    .jpeg({ quality })
+    .toBuffer();
 }

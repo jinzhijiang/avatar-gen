@@ -1,6 +1,16 @@
 import crypto from 'node:crypto';
 import http from 'node:http';
-import { ApiGender, generateAvatarSvg, renderAvatarPng } from './avatar';
+import {
+  ApiGender,
+  generateAvatarSvg,
+  renderAvatarJpg,
+  renderAvatarPng,
+} from './avatar';
+import {
+  generateGuofengSvg,
+  renderGuofengJpg,
+  renderGuofengPng,
+} from './guofeng';
 
 const PORT = Number(process.env.PORT) || 3001;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8,6 +18,10 @@ const HOST = process.env.HOST || '0.0.0.0';
 const MIN_SIZE = 64;
 const MAX_SIZE = 1024;
 const DEFAULT_SIZE = 300;
+const JPEG_QUALITY = 85;
+
+type AvatarFormat = 'svg' | 'png' | 'jpg';
+type AvatarStyle = 'default' | 'guofeng';
 
 function parseDimension(raw: string | null): number {
   if (!raw) return DEFAULT_SIZE;
@@ -23,6 +37,21 @@ function parseGender(raw: string | null): ApiGender {
   return 'all';
 }
 
+function parseFormat(raw: string | null): AvatarFormat | null {
+  const val = (raw || 'svg').trim().toLowerCase();
+  if (val === 'svg') return 'svg';
+  if (val === 'png') return 'png';
+  if (val === 'jpg' || val === 'jpeg') return 'jpg';
+  return null;
+}
+
+function parseStyle(raw: string | null): AvatarStyle | null {
+  const val = (raw || 'default').trim().toLowerCase();
+  if (val === 'default') return 'default';
+  if (val === 'guofeng') return 'guofeng';
+  return null;
+}
+
 function sendJson(res: http.ServerResponse, status: number, body: unknown): void {
   const payload = JSON.stringify(body);
   res.writeHead(status, {
@@ -32,7 +61,7 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown): void
   res.end(payload);
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   if (!req.url) {
     sendJson(res, 400, { error: 'Bad Request' });
     return;
@@ -56,38 +85,68 @@ const server = http.createServer((req, res) => {
     const id = rawId || crypto.randomUUID();
     const width = parseDimension(url.searchParams.get('w'));
     const height = parseDimension(url.searchParams.get('h'));
-    const format = (url.searchParams.get('f') || 'svg').trim().toLowerCase();
+    const format = parseFormat(url.searchParams.get('f'));
+    const style = parseStyle(url.searchParams.get('style'));
     const gender = parseGender(url.searchParams.get('gender'));
 
-    if (format !== 'svg' && format !== 'png') {
-      sendJson(res, 400, { error: 'Invalid format `f`. Expected `svg` or `png`.' });
+    if (!format) {
+      sendJson(res, 400, { error: 'Invalid format `f`. Expected `svg`, `png`, or `jpg`.' });
+      return;
+    }
+
+    if (!style) {
+      sendJson(res, 400, { error: 'Invalid style `style`. Expected `default` or `guofeng`.' });
       return;
     }
 
     try {
-      const svg = generateAvatarSvg({ id, gender, width, height });
+      const options = { id, gender, width, height };
       const cacheControl = hasExplicitId
         ? 'public, max-age=31536000, immutable'
         : 'no-store';
+      const commonHeaders = {
+        'Cache-Control': cacheControl,
+        'X-Avatar-Id': id,
+        'X-Avatar-Style': style,
+      };
+
+      if (format === 'jpg') {
+        const jpg =
+          style === 'guofeng'
+            ? await renderGuofengJpg(options, JPEG_QUALITY)
+            : await renderAvatarJpg(generateAvatarSvg(options), JPEG_QUALITY);
+        res.writeHead(200, {
+          ...commonHeaders,
+          'Content-Type': 'image/jpeg',
+          'Content-Length': jpg.length,
+        });
+        res.end(req.method === 'HEAD' ? undefined : jpg);
+        return;
+      }
 
       if (format === 'png') {
-        const png = renderAvatarPng(svg);
+        const png =
+          style === 'guofeng'
+            ? await renderGuofengPng(options)
+            : renderAvatarPng(generateAvatarSvg(options));
         res.writeHead(200, {
+          ...commonHeaders,
           'Content-Type': 'image/png',
           'Content-Length': png.length,
-          'Cache-Control': cacheControl,
-          'X-Avatar-Id': id,
         });
         res.end(req.method === 'HEAD' ? undefined : png);
         return;
       }
 
+      const svg =
+        style === 'guofeng'
+          ? generateGuofengSvg(options)
+          : generateAvatarSvg(options);
       const buf = Buffer.from(svg, 'utf8');
       res.writeHead(200, {
+        ...commonHeaders,
         'Content-Type': 'image/svg+xml; charset=utf-8',
         'Content-Length': buf.length,
-        'Cache-Control': cacheControl,
-        'X-Avatar-Id': id,
       });
       res.end(req.method === 'HEAD' ? undefined : buf);
       return;

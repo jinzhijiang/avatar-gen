@@ -21,6 +21,7 @@ RUN cd server && npm install --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/server/dist ./server/dist
 COPY src/views/AvatarCreator/resource ./src/views/AvatarCreator/resource
+COPY server/assets/guofeng ./server/assets/guofeng
 
 EXPOSE 3001
 

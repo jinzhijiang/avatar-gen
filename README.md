@@ -43,14 +43,21 @@ npm run serve
 
 ## 服务端出图 API 与 Docker 部署
 
-项目在 `server/` 下提供轻量 Node HTTP 服务，复用 `src/views/AvatarCreator/` 的 SVG 图层素材、性别过滤、权重与配色配置。
+项目在 `server/` 下提供轻量 Node HTTP 服务，支持两种头像风格：
+
+- `style=default`（默认，**百变头像**）：复用 `src/views/AvatarCreator/` 的 SVG 矢量图层素材、性别过滤、权重与配色配置
+- `style=guofeng`（**温润手绘国风头像**）：复用 `server/assets/guofeng/` 的轻量 WebP 分层素材（意境底纹背景、国风头肩人物、折扇/梅枝/玉佩/玉簪/宫灯配饰），按相同 `id` 确定性拼图
 
 ### 接口说明
 
 - `GET /health`：健康检查，返回 `{"ok":true}`
-- `GET /api/face?w=300&h=300&id={id}&f={svg|png}&gender={all|male|female}`
-  - `id`：随机种子（不传则自动生成），相同 `id` + `gender` 确定性生成同一头像
-  - `f`：输出格式，`svg`（默认，返回 `image/svg+xml`）或 `png`（`@resvg/resvg-js` 渲染 `image/png`）
+- `GET /api/face?w=300&h=300&id={id}&f={svg|png|jpg}&style={default|guofeng}&gender={all|male|female}`
+  - `id`：随机种子（不传则自动生成），相同 `id` + `style` + `gender` 确定性生成同一头像（响应字节流完全一致）
+  - `f`：输出格式：
+    - `svg`（默认，返回 `image/svg+xml`；国风模式以 `<image>` 嵌入透明底 WebP 图层）
+    - `png`（返回 `image/png`）
+    - `jpg`（使用 `sharp` 编码 `quality=85` 的轻量 JPEG，返回 `image/jpeg`，300×300 约 10–25 KB）
+  - `style`：头像风格，`default`（默认，百变头像）或 `guofeng`（温润手绘国风头像）
   - `w` / `h`：输出宽高，默认 `300`，范围限制 `64~1024`
   - `gender`：性别倾向，`all`（默认）/ `male` / `female`
 
