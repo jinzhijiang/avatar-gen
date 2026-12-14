@@ -28,10 +28,16 @@ const BACKGROUNDS: WeightedAsset[] = [
   { id: 'pine_ink', weight: 10 },
   { id: 'autumn_osmanthus', weight: 10 },
   { id: 'celadon_glaze', weight: 10 },
+  { id: 'jiangnan_rain', weight: 10 },
+  { id: 'snow_clear_sky', weight: 10 },
+  { id: 'summer_lotus_breeze', weight: 10 },
+  { id: 'bamboo_wind_shadow', weight: 10 },
+  { id: 'crimson_wall_snow', weight: 10 },
+  { id: 'twilight_starlight', weight: 10 },
 ];
 
 const CHARACTERS: CharacterAsset[] = [
-  // Male (12)
+  // Male (20)
   { id: 'xuanqing_swordsman', gender: 'male', weight: 10 },
   { id: 'bamboo_noble', gender: 'male', weight: 10 },
   { id: 'azure_scholar', gender: 'male', weight: 10 },
@@ -44,7 +50,15 @@ const CHARACTERS: CharacterAsset[] = [
   { id: 'warm_brown_noble', gender: 'male', weight: 10 },
   { id: 'pine_ink_scholar', gender: 'male', weight: 10 },
   { id: 'vermilion_official', gender: 'male', weight: 10 },
-  // Female (12)
+  { id: 'snow_fur_noble', gender: 'male', weight: 10 },
+  { id: 'scarlet_zhuangyuan_youth', gender: 'male', weight: 10 },
+  { id: 'ink_bamboo_guqin_scholar', gender: 'male', weight: 10 },
+  { id: 'obsidian_gold_swordsman', gender: 'male', weight: 10 },
+  { id: 'moonwhite_academy_student', gender: 'male', weight: 10 },
+  { id: 'pine_daoist_sage', gender: 'male', weight: 10 },
+  { id: 'silver_gray_heir', gender: 'male', weight: 10 },
+  { id: 'warm_apricot_scholar', gender: 'male', weight: 10 },
+  // Female (20)
   { id: 'lotus_maiden', gender: 'female', weight: 10 },
   { id: 'wisteria_lady', gender: 'female', weight: 10 },
   { id: 'apricot_girl', gender: 'female', weight: 10 },
@@ -57,16 +71,29 @@ const CHARACTERS: CharacterAsset[] = [
   { id: 'moonwhite_daoist_lady', gender: 'female', weight: 10 },
   { id: 'plum_hairpin_lady', gender: 'female', weight: 10 },
   { id: 'song_celadon_lady', gender: 'female', weight: 10 },
+  { id: 'feitian_azure_fairy', gender: 'female', weight: 10 },
+  { id: 'dunhuang_apricot_lady', gender: 'female', weight: 10 },
+  { id: 'snow_fox_maiden', gender: 'female', weight: 10 },
+  { id: 'ink_orchid_scholar_lady', gender: 'female', weight: 10 },
+  { id: 'emerald_kingfisher_lady', gender: 'female', weight: 10 },
+  { id: 'peach_twinbun_girl', gender: 'female', weight: 10 },
+  { id: 'indigo_brocade_lady', gender: 'female', weight: 10 },
+  { id: 'lavender_jade_lady', gender: 'female', weight: 10 },
 ];
 
 const ACCESSORIES: WeightedAsset[] = [
-  { id: 'plum_branch', weight: 13 },
-  { id: 'palace_lantern', weight: 13 },
-  { id: 'bamboo_branch', weight: 13 },
-  { id: 'ginkgo_branch', weight: 13 },
-  { id: 'swallow_seal', weight: 12 },
-  { id: 'pine_branch', weight: 13 },
-  { id: 'osmanthus_branch', weight: 13 },
+  { id: 'plum_branch', weight: 8 },
+  { id: 'palace_lantern', weight: 8 },
+  { id: 'bamboo_branch', weight: 8 },
+  { id: 'ginkgo_branch', weight: 8 },
+  { id: 'swallow_seal', weight: 8 },
+  { id: 'pine_branch', weight: 8 },
+  { id: 'osmanthus_branch', weight: 8 },
+  { id: 'ink_orchid_corner', weight: 8 },
+  { id: 'paper_kite_corner', weight: 8 },
+  { id: 'distant_cranes_corner', weight: 8 },
+  { id: 'begonia_branch_corner', weight: 8 },
+  { id: 'lotus_dragonfly_corner', weight: 8 },
   { id: 'none', weight: 10, empty: true },
 ];
 
@@ -127,7 +154,7 @@ function readAssetDataUri(category: GuofengCategory, name: string): string {
 }
 
 export function selectGuofengLayers(id: string, gender: ApiGender): GuofengSelection {
-  const rng = createRng(`guofeng:v5:${gender}:${id}`);
+  const rng = createRng(`guofeng:v6:${gender}:${id}`);
 
   const resolvedGender: ResolvedGender =
     gender === 'all' ? (rng() < 0.5 ? 'female' : 'male') : gender;

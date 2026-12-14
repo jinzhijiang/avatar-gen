@@ -46,7 +46,7 @@ npm run serve
 项目在 `server/` 下提供轻量 Node HTTP 服务，支持两种头像风格：
 
 - `style=default`（默认，**百变头像**）：复用 `src/views/AvatarCreator/` 的 SVG 矢量图层素材、性别过滤、权重与配色配置
-- `style=guofeng`（**温润手绘国风头像**）：复用 `server/assets/guofeng/` 的轻量 512×512 透明 WebP 三层零错位素材，按 `bg → character → accessory` 顺序合成（8 款意境水彩底纹背景 × 24 款整图国风人物［12 女 + 12 男］× 8 种边角小景及留白［7 款四角小景与全部人物 0px 重叠 + 留白］，共 1,536 种不重样组合），按相同 `id` + `gender` 确定性出图
+- `style=guofeng`（**温润手绘国风头像**）：复用 `server/assets/guofeng/` 的轻量 512×512 透明 WebP 三层零错位素材，按 `bg → character → accessory` 顺序合成（14 款意境水彩底纹背景 × 40 款整图国风人物［20 女 + 20 男］× 13 种边角小景及留白［12 款四角小景与全部人物 0px 重叠 + 留白］，共 7,280 种不重样组合），按相同 `id` + `gender` 确定性出图
 
 ### 接口说明
 
