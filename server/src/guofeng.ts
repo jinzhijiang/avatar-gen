@@ -25,21 +25,22 @@ const BACKGROUNDS: WeightedAsset[] = [
 ];
 
 const CHARACTERS: CharacterAsset[] = [
-  { id: 'celadon_scholar', gender: 'male', weight: 10 },
-  { id: 'ink_gentleman', gender: 'male', weight: 10 },
+  { id: 'xuanqing_swordsman', gender: 'male', weight: 10 },
+  { id: 'bamboo_noble', gender: 'male', weight: 10 },
+  { id: 'azure_scholar', gender: 'male', weight: 10 },
   { id: 'amber_poet', gender: 'male', weight: 10 },
-  { id: 'peach_maiden', gender: 'female', weight: 10 },
-  { id: 'moonwhite_lady', gender: 'female', weight: 10 },
-  { id: 'crimson_lady', gender: 'female', weight: 10 },
+  { id: 'lotus_maiden', gender: 'female', weight: 10 },
+  { id: 'wisteria_lady', gender: 'female', weight: 10 },
+  { id: 'apricot_girl', gender: 'female', weight: 10 },
+  { id: 'celadon_lady', gender: 'female', weight: 10 },
 ];
 
 const ACCESSORIES: WeightedAsset[] = [
-  { id: 'folding_fan', weight: 20 },
-  { id: 'plum_branch', weight: 20 },
-  { id: 'jade_pendant', weight: 18 },
-  { id: 'jade_hairpin', weight: 18 },
-  { id: 'palace_lantern', weight: 18 },
-  { id: 'none', weight: 6, empty: true },
+  { id: 'folding_fan', weight: 24 },
+  { id: 'plum_branch', weight: 24 },
+  { id: 'jade_pendant', weight: 22 },
+  { id: 'palace_lantern', weight: 22 },
+  { id: 'none', weight: 8, empty: true },
 ];
 
 export interface GuofengSelection {
