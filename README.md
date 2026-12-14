@@ -41,6 +41,35 @@ npm install
 npm run serve
 ```
 
+## 服务端出图 API 与 Docker 部署
+
+项目在 `server/` 下提供轻量 Node HTTP 服务，复用 `src/views/AvatarCreator/` 的 SVG 图层素材、性别过滤、权重与配色配置。
+
+### 接口说明
+
+- `GET /health`：健康检查，返回 `{"ok":true}`
+- `GET /api/face?w=300&h=300&id={id}&f={svg|png}&gender={all|male|female}`
+  - `id`：随机种子（不传则自动生成），相同 `id` + `gender` 确定性生成同一头像
+  - `f`：输出格式，`svg`（默认，返回 `image/svg+xml`）或 `png`（`@resvg/resvg-js` 渲染 `image/png`）
+  - `w` / `h`：输出宽高，默认 `300`，范围限制 `64~1024`
+  - `gender`：性别倾向，`all`（默认）/ `male` / `female`
+
+### 本地启动
+
+```bash
+cd server
+npm install
+npm run build
+PORT=3001 npm start
+```
+
+### Docker 部署
+
+```bash
+docker build -t avatar-gen-server .
+docker run -d -p 3001:3001 -e PORT=3001 avatar-gen-server
+```
+
 ## 更新说明
 
 **版本 `1.0.0` 对头像生成的逻辑进行了重构，现在，头像的生成通过直接拼接 `SVG` 代码实现, 为 `SVG` 导出提供了支持, 此外还支持**：

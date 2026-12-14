@@ -1,0 +1,19 @@
+{
+  "name": "avatar-gen-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --external:@resvg/resvg-js --outfile=dist/index.cjs",
+    "start": "node dist/index.cjs",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
