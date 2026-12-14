@@ -34,6 +34,16 @@ const BACKGROUNDS: WeightedAsset[] = [
   { id: 'bamboo_wind_shadow', weight: 10 },
   { id: 'crimson_wall_snow', weight: 10 },
   { id: 'twilight_starlight', weight: 10 },
+  { id: 'distant_cyan_peaks', weight: 10 },
+  { id: 'peach_spring_dawn', weight: 10 },
+  { id: 'osmanthus_full_moon', weight: 10 },
+  { id: 'red_maple_autumn', weight: 10 },
+  { id: 'jade_duckweed_water', weight: 10 },
+  { id: 'cloud_sea_fairyland', weight: 10 },
+  { id: 'wisteria_morning_dew', weight: 10 },
+  { id: 'pine_wind_snow', weight: 10 },
+  { id: 'desert_gentle_sand', weight: 10 },
+  { id: 'blue_tile_drizzle', weight: 10 },
 ];
 
 const CHARACTERS: CharacterAsset[] = [
@@ -82,18 +92,26 @@ const CHARACTERS: CharacterAsset[] = [
 ];
 
 const ACCESSORIES: WeightedAsset[] = [
-  { id: 'plum_branch', weight: 8 },
-  { id: 'palace_lantern', weight: 8 },
-  { id: 'bamboo_branch', weight: 8 },
-  { id: 'ginkgo_branch', weight: 8 },
-  { id: 'swallow_seal', weight: 8 },
-  { id: 'pine_branch', weight: 8 },
-  { id: 'osmanthus_branch', weight: 8 },
-  { id: 'ink_orchid_corner', weight: 8 },
-  { id: 'paper_kite_corner', weight: 8 },
-  { id: 'distant_cranes_corner', weight: 8 },
-  { id: 'begonia_branch_corner', weight: 8 },
-  { id: 'lotus_dragonfly_corner', weight: 8 },
+  { id: 'plum_branch', weight: 5 },
+  { id: 'palace_lantern', weight: 5 },
+  { id: 'bamboo_branch', weight: 5 },
+  { id: 'ginkgo_branch', weight: 5 },
+  { id: 'swallow_seal', weight: 5 },
+  { id: 'pine_branch', weight: 5 },
+  { id: 'osmanthus_branch', weight: 5 },
+  { id: 'ink_orchid_corner', weight: 5 },
+  { id: 'paper_kite_corner', weight: 5 },
+  { id: 'distant_cranes_corner', weight: 5 },
+  { id: 'begonia_branch_corner', weight: 5 },
+  { id: 'lotus_dragonfly_corner', weight: 5 },
+  { id: 'weeping_willow_corner', weight: 5 },
+  { id: 'red_maple_corner', weight: 5 },
+  { id: 'wisteria_cluster_corner', weight: 5 },
+  { id: 'white_magnolia_corner', weight: 5 },
+  { id: 'round_fan_corner', weight: 5 },
+  { id: 'cloud_crane_corner', weight: 5 },
+  { id: 'ink_scroll_corner', weight: 5 },
+  { id: 'gold_plum_seal_corner', weight: 5 },
   { id: 'none', weight: 10, empty: true },
 ];
 
@@ -154,7 +172,7 @@ function readAssetDataUri(category: GuofengCategory, name: string): string {
 }
 
 export function selectGuofengLayers(id: string, gender: ApiGender): GuofengSelection {
-  const rng = createRng(`guofeng:v6:${gender}:${id}`);
+  const rng = createRng(`guofeng:v7:${gender}:${id}`);
 
   const resolvedGender: ResolvedGender =
     gender === 'all' ? (rng() < 0.5 ? 'female' : 'male') : gender;
