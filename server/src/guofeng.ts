@@ -36,11 +36,12 @@ const CHARACTERS: CharacterAsset[] = [
 ];
 
 const ACCESSORIES: WeightedAsset[] = [
-  { id: 'folding_fan', weight: 24 },
-  { id: 'plum_branch', weight: 24 },
-  { id: 'jade_pendant', weight: 22 },
-  { id: 'palace_lantern', weight: 22 },
-  { id: 'none', weight: 8, empty: true },
+  { id: 'plum_branch', weight: 18 },
+  { id: 'palace_lantern', weight: 18 },
+  { id: 'bamboo_branch', weight: 18 },
+  { id: 'ginkgo_branch', weight: 18 },
+  { id: 'swallow_seal', weight: 16 },
+  { id: 'none', weight: 12, empty: true },
 ];
 
 export interface GuofengSelection {
